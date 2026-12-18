@@ -146,9 +146,13 @@ model DesireList {
   items: DesireReference[];
 
   /**
-   * An opaque cursor for the next page. Omitted on the last page. Pass it
-   * unchanged as the `cursor` query parameter.
+   * If omitted, this is the last page and the client completes the scan.
+   * A nonempty value is an opaque token that the client must pass unchanged
+   * as the `cursor` query parameter on the next request.
+   * An explicitly empty string is a contract violation. The client must fail
+   * the scan and must not return the accumulated items as a complete or partial success.
    */
+  @minLength(1)
   next_cursor?: string;
 }
 

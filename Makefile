@@ -26,7 +26,7 @@ lint: node_modules ## Lint the OpenAPI schema with Spectral and the Go code with
 	go vet ./...
 
 .PHONY: test
-test: ## Run the Go tests with coverage (none yet)
+test: ## Run the Go tests with coverage
 	go test -cover ./...
 
 .PHONY: check-types

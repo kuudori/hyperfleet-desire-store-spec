@@ -50,6 +50,9 @@ jobs:
       - name: Vet Go code
         run: go vet ./...
 
+      - name: Run Go tests
+        run: make test
+
       - name: Check generated Go types
         run: make check-types
 

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- Go package `conformance` with shared List pagination cases for Desire Store clients (HYPERFLEET-1978)
+
+### Changed
+
+- `DesireList.next_cursor` remains optional and declares `minLength: 1`. Clients complete the scan when the field is omitted, pass a nonempty token unchanged, and fail the scan on an explicit empty string without returning partial results. The request `cursor` schema is unchanged (HYPERFLEET-1978)
+
 ## [0.2.2] - 2026-11-17
 
 ### Changed
@@ -46,7 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Go module `github.com/openshift-hyperfleet/hyperfleet-desire-store-spec` with the `schemas` package that embeds the generated contract
 - Service definition with the `/api/hyperfleet/desire-store/v1` route prefix and no operations yet
 
-[Unreleased]: https://github.com/openshift-hyperfleet/hyperfleet-desire-store-spec/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/openshift-hyperfleet/hyperfleet-desire-store-spec/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/openshift-hyperfleet/hyperfleet-desire-store-spec/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/openshift-hyperfleet/hyperfleet-desire-store-spec/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/openshift-hyperfleet/hyperfleet-desire-store-spec/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/openshift-hyperfleet/hyperfleet-desire-store-spec/compare/v0.1.0...v0.2.0
